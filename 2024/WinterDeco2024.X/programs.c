@@ -70,7 +70,7 @@ void snowInit()
 	ledSet(LED_UPPER_LIP_RIGHT, 0xff);
 	ledSet(LED_LOWER_LIP_LEFT, 0xff);
 	ledSet(LED_LOWER_LIP_RIGHT, 0xff);
-	// Dim the button a little since green LEDs are very bright
+	// Dim the buttons a little since green LEDs are very bright
 	ledSet(LED_BUTTON_1, 0x33);
 	ledSet(LED_BUTTON_2, 0x33);
 	ledSet(LED_BUTTON_3, 0x33);
@@ -149,30 +149,35 @@ void danceInit()
 
 void danceUpdate(uint16_t clk, InputEvent events[NUM_SENSORS])
 {
-	if(clk % DANCE_DELAY != 0)
+	static uint8_t delay = 0, cnt = 0;
+	if(delay < DANCE_DELAY)
+	{
+		delay++;
 		return;
-	clk /= DANCE_DELAY;
+	}
+	delay = 0;
+	cnt = (cnt + 1) % 4;
 
 	// Alternate buttons
-	ledSet(LED_BUTTON_1, clk % 2 == 0 ? 0x33 : 0x00);
-	ledSet(LED_BUTTON_2, clk % 2 == 0 ? 0x00 : 0x33);
-	ledSet(LED_BUTTON_3, clk % 2 == 0 ? 0x33 : 0x00);
-	ledSet(LED_BUTTON_4, clk % 2 == 0 ? 0x00 : 0x33);
-	ledSet(LED_BUTTON_5, clk % 2 == 0 ? 0x33 : 0x00);
+	ledSet(LED_BUTTON_1, cnt % 2 == 0 ? 0x33 : 0x00);
+	ledSet(LED_BUTTON_2, cnt % 2 == 0 ? 0x00 : 0x33);
+	ledSet(LED_BUTTON_3, cnt % 2 == 0 ? 0x33 : 0x00);
+	ledSet(LED_BUTTON_4, cnt % 2 == 0 ? 0x00 : 0x33);
+	ledSet(LED_BUTTON_5, cnt % 2 == 0 ? 0x33 : 0x00);
 
 	// Left side
-	ledSet(LED_HAT_LEFT, clk % 4 == 0 ? 0xff : 0x00);
-	ledSet(LED_SHOULDER_LEFT, clk % 4 == 0 ? 0xff : 0x00);
-	ledSet(LED_HAND_LEFT, clk % 4 == 0 ? 0xff : 0x00);
-	ledSet(LED_KNEE_LEFT, clk % 4 == 0 ? 0xff : 0x00);
-	ledSet(LED_FOOT_LEFT, clk % 4 == 0 ? 0xff : 0x00);
+	ledSet(LED_HAT_LEFT, cnt == 0 ? 0xff : 0x00);
+	ledSet(LED_SHOULDER_LEFT, cnt == 0 ? 0xff : 0x00);
+	ledSet(LED_HAND_LEFT, cnt == 0 ? 0xff : 0x00);
+	ledSet(LED_KNEE_LEFT, cnt == 0 ? 0xff : 0x00);
+	ledSet(LED_FOOT_LEFT, cnt == 0 ? 0xff : 0x00);
 
 	// Right side
-	ledSet(LED_HAT_RIGHT, clk % 4 == 2 ? 0xff : 0x00);
-	ledSet(LED_SHOULDER_RIGHT, clk % 4 == 2 ? 0xff : 0x00);
-	ledSet(LED_HAND_RIGHT, clk % 4 == 2 ? 0xff : 0x00);
-	ledSet(LED_KNEE_RIGHT, clk % 4 == 2 ? 0xff : 0x00);
-	ledSet(LED_FOOT_RIGHT, clk % 4 == 2 ? 0xff : 0x00);
+	ledSet(LED_HAT_RIGHT, cnt == 2 ? 0xff : 0x00);
+	ledSet(LED_SHOULDER_RIGHT, cnt == 2 ? 0xff : 0x00);
+	ledSet(LED_HAND_RIGHT, cnt == 2 ? 0xff : 0x00);
+	ledSet(LED_KNEE_RIGHT, cnt == 2 ? 0xff : 0x00);
+	ledSet(LED_FOOT_RIGHT, cnt == 2 ? 0xff : 0x00);
 }
 
 //-----------------------------------------------------------------------------
