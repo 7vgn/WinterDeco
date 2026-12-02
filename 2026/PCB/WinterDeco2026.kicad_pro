@@ -78,7 +78,7 @@
       ],
       "drc_exclusions": [
         [
-          "unconnected_items|82450000|95250000|F.Cu|4|7b12c2b2-5dfa-4c39-8ac7-0cc8c08ffbab|cb8bfa67-4ceb-4e49-804b-0ee24ae557eb",
+          "unconnected_items|82450000|95250000|F.Cu|4|ec350aba-2eb2-4099-b89d-48d115f23eed|cb8bfa67-4ceb-4e49-804b-0ee24ae557eb",
           "Connection made by component"
         ]
       ],
