@@ -1,0 +1,306 @@
+(footprint "LED_1210_3227_Bicolor"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "3.2mmx2.7mm, light sensor, https://www.kingbright.com/attachments/file/psearch/000/00/00/KPS-3227SP1C(Ver.16).pdf")
+	(tags "KPS-3227 Ambient Light Photo Sensor")
+	(property "Reference" "REF**"
+		(at 0 -3.556 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "0fd2f382-a0d2-4594-ab74-d8fd4fb540a9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "LED_1210_3227_Bicolor"
+		(at 0 3.81 180)
+		(layer "F.Fab")
+		(uuid "7e920e91-c08c-4b2f-ba46-f75a728dab1d")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f1857848-87d0-4097-b5e2-f8460343a124")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "938ae573-3ec4-4fcd-b4bb-ce3ef0e0058c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -0.7 -0.4)
+		(end 0 0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ce7dcadc-5d32-4c60-901f-280a8a7f6e89")
+	)
+	(fp_line
+		(start -0.7 -0.4)
+		(end 0.7 -0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "ffc4ad49-78ae-4992-a8f4-77cc1f31ad14")
+	)
+	(fp_line
+		(start 0 0.4)
+		(end 0.7 -0.4)
+		(stroke
+			(width 0.15)
+			(type solid)
+		)
+		(layer "F.SilkS")
+		(uuid "bd1e4882-d0c5-456c-a133-ade7dda7637e")
+	)
+	(fp_line
+		(start -1.6 -1.85)
+		(end -1.6 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d925849e-291e-463e-8b9d-961214e9a5cd")
+	)
+	(fp_line
+		(start -1.6 -1.85)
+		(end -1.45 -1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "201f69d5-9862-4c9e-be66-ed2a6cfa1a13")
+	)
+	(fp_line
+		(start -1.6 1.85)
+		(end -1.45 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f46b357d-8ed9-4c91-8f37-9b1ed763c3e0")
+	)
+	(fp_line
+		(start -1.45 -1.85)
+		(end -1.45 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "f8868501-7448-4bd1-bd64-26cf374c9c68")
+	)
+	(fp_line
+		(start -1.45 1.85)
+		(end -1.45 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "aa77c02c-e38d-4d6a-8fb4-73fcbfec582d")
+	)
+	(fp_line
+		(start -1.45 2.75)
+		(end 1.45 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "d955d3b5-799d-4341-a96e-dcb8eeb70e0d")
+	)
+	(fp_line
+		(start 1.45 -2.75)
+		(end -1.45 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "a1ca9b7c-8a28-43ab-a1c8-da980f2bdd4b")
+	)
+	(fp_line
+		(start 1.45 -2.75)
+		(end 1.45 -1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "821ff95d-e078-4ae2-915b-60b541fbab6b")
+	)
+	(fp_line
+		(start 1.45 1.85)
+		(end 1.6 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "5c5b75f1-f21b-460c-aeec-1e7a8a6d10a2")
+	)
+	(fp_line
+		(start 1.45 2.75)
+		(end 1.45 1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "c8ea0c23-b4f3-4fc8-8bca-aa9e76689527")
+	)
+	(fp_line
+		(start 1.6 -1.85)
+		(end 1.45 -1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "7a8956a7-51fc-4b69-992f-8c52c88b1da8")
+	)
+	(fp_line
+		(start 1.6 1.85)
+		(end 1.6 -1.85)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+		(uuid "23f6dd02-bc44-4e25-add4-88167f9d13b3")
+	)
+	(fp_line
+		(start -1.35 -0.925)
+		(end -1.35 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "45ae00b1-5006-4bb6-9a50-b27e2a81aa7d")
+	)
+	(fp_line
+		(start -1.35 1.6)
+		(end 1.35 1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "132aff3a-cc1f-4686-b42b-369c4640d0c6")
+	)
+	(fp_line
+		(start -0.675 -1.6)
+		(end -1.35 -0.925)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "bd99bbb1-e5f3-4f30-903e-43458f5f68e2")
+	)
+	(fp_line
+		(start 1.35 -1.6)
+		(end -0.675 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "9dfe79fd-3bea-4257-a593-96d4440eed6f")
+	)
+	(fp_line
+		(start 1.35 1.6)
+		(end 1.35 -1.6)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+		(uuid "f779031b-cb06-4423-9ea6-243bb6e24478")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 0 180)
+		(layer "F.Fab")
+		(uuid "aaab06c7-abb7-4f16-98d6-55d6274f52a8")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd rect
+		(at -0.7 -1.75)
+		(size 1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "b3bcb181-5638-4a25-b4f1-cb85d5b6ad9c")
+	)
+	(pad "2" smd rect
+		(at -0.7 1.75)
+		(size 1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "de0ffcc2-48cb-4a83-a7f7-33fdc147fdac")
+	)
+	(pad "3" smd rect
+		(at 0.7 -1.75)
+		(size 1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "db781e58-e79f-4462-8405-88b2a2cf0560")
+	)
+	(pad "4" smd rect
+		(at 0.7 1.75)
+		(size 1 1.5)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "3e6bbade-fecc-4856-8c88-f9d5b34746fa")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/LED_SMD.3dshapes/LED_RGB_1210.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz -0 -0 -90)
+		)
+	)
+)
