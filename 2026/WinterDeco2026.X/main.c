@@ -1,6 +1,6 @@
 /**
  * @file main.c
- * @date 2026-12-03
+ * @date 2026-12-11
  * @brief WinterDeco main program
  */
 
@@ -54,7 +54,6 @@
 #include<xc.h>
 #include<stdbool.h>
 #include<stdio.h>
-#include"systime.h"
 #include"uart.h"
 #include"led.h"
 #include"battery.h"
@@ -63,7 +62,24 @@
 #include"programs.h"
 
 /**
- * @brief Sleeps until the right foot sensor is touched for at least 2s
+ * @brief Tick flag for system clock
+ * @details Set by the Timer 2 interrupt every 10ms, cleared by main.
+ */
+volatile bool tick = false;
+
+/**
+ * @brief Timer 2 interrupt service routine
+ */
+void __interrupt(irq(TMR2), low_priority) timer2Isr(void)
+{
+	// Set tick flag
+	tick = true;
+	// Reset interrupt flag
+	PIR3bits.TMR2IF = 0;
+}
+
+/**
+ * @brief Sleeps until the bottom sensor is touched for at least 2s
  * 
  * Uses the watchdog timer to sleep for 1s at a time. After each sleep interval
  * the status of the touch sensor is checked. If it is active on two
@@ -73,18 +89,17 @@
 void sleepUntilTouch(void)
 {
 	// Turn off system clock
-	systimeSleep();
+	T2CONbits.ON = 0;
 
-	// Signal going-to-sleep status by lighting only FIXME until the sensor
+	// Signal going-to-sleep status by lighting only top LED until the sensor
 	// is released
 	ledSetAll(0x00);
-	ledSet(LED_EYE_LEFT, 0xff);
-	ledSet(LED_EYE_RIGHT, 0xff);
+	ledSet(LED_TOP, 0xff);
 	printf("Going to sleep...");
 	while(isTouched(SENSOR_BOTTOM))
 		__delay_ms(50);
 	printf("Zzz\n");
-	uartFlush();
+	uartSleep();
 	
 	// Turn off LED driver
 	ledOff();
@@ -113,9 +128,10 @@ void sleepUntilTouch(void)
 			break;
 	}
 
-	// Waking up: Signal wake-up status by lighting FIXME until the sensor is
+	// Waking up: Signal wake-up status by lighting top LED until the sensor is
 	// released
 	ledOn();
+	uartWakeup();
 	printf("Waking up...");
 	while(isTouched(SENSOR_BOTTOM))
 		__delay_ms(50);
@@ -123,7 +139,7 @@ void sleepUntilTouch(void)
 	printf("I'm up!\n");
 
 	// Turn on system clock
-	systimeWakeup();
+	T2CONbits.ON = 1;
 }
 
 /**
@@ -140,7 +156,7 @@ void main(void)
 	PMD0bits.LVDMD = 1; PMD0bits.CRCMD = 1; PMD0bits.SCANMD = 1;
 	PMD0bits.CLKRMD = 1;
 	PMD1bits.CM1MD = 1; PMD1bits.ZCDMD = 1; PMD1bits.SMT1MD = 1;
-	PMD1bits.TMR2MD = 1; PMD1bits.TMR4MD = 1;
+	PMD1bits.TMR1MD = 1; PMD1bits.TMR3MD = 1; PMD1bits.TMR4MD = 1;
 	PMD2bits.CCP1MD = 1; PMD2bits.CWG1MD = 1; PMD2bits.DSM1MD = 1;
 	PMD2bits.NCO1MD = 1; PMD2bits.ACTMD = 1; PMD2bits.DAC1MD = 1;
 	PMD2bits.CM2MD = 1;
@@ -170,8 +186,13 @@ void main(void)
 	ledInit();
 	ledOn();
 	
-	// Initialise system timer
-	systimeInit();
+	// Initialise Timer 2 (System clock)
+	T2CLKCONbits.CS = 0b0001;	// Clock source: F_OSC/4
+	T2CONbits.CKPS = 0b111;		// Prescaler 1:128
+	T2CONbits.OUTPS = 0b1001;	// Postscaler 1:10
+	T2PR = 125;					// Compare value (16MHz/128/10/125 = 100Hz)
+	PIE3bits.TMR2IE = 1;		// Enable interrupt on compare match
+	T2CONbits.ON = 1;			// Enable Timer 2
 	
 	// Enable interrupts
 	ei();
@@ -211,47 +232,35 @@ void main(void)
 			
 			// If a long press of SENSOR_FOOT_RIGHT is detected, exit inner loop
 			// and go to sleep
-			if(events[SENSOR_FOOT_RIGHT] == EVENT_HOLD_LONG)
+			if(events[SENSOR_BOTTOM] == EVENT_HOLD_LONG)
 				break;
 			
 			// Let current program do its work
 			PROGRAMS[currentProgram].updateFunction(clk, events);
 
 			// Process events that were not cleared by the program
-			if(events[SENSOR_FOOT_RIGHT] == EVENT_RELEASE_SHORT || events[SENSOR_FOOT_RIGHT] == EVENT_RELEASE_LONG)
+			if(events[SENSOR_LEFT] == EVENT_RELEASE_SHORT || events[SENSOR_LEFT] == EVENT_RELEASE_LONG)
 			{
-				currentProgram = 0;
+				currentProgram = currentProgram > 0 && currentProgram < NUM_PROGRAMS ? currentProgram - 1 : NUM_PROGRAMS - 1;
 				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
 				PROGRAMS[currentProgram].initFunction();
 			}
-			else if(events[SENSOR_FOOT_LEFT] == EVENT_RELEASE_SHORT || events[SENSOR_FOOT_LEFT] == EVENT_RELEASE_LONG)
+			else if(events[SENSOR_RIGHT] == EVENT_RELEASE_SHORT || events[SENSOR_RIGHT] == EVENT_RELEASE_LONG)
 			{
-				currentProgram = 1;
+				currentProgram = currentProgram < NUM_PROGRAMS - 1 ? currentProgram + 1 : 0;
 				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
 				PROGRAMS[currentProgram].initFunction();
 			}
-			else if(events[SENSOR_ARM_LEFT] == EVENT_RELEASE_SHORT || events[SENSOR_ARM_LEFT] == EVENT_RELEASE_LONG)
+			else if(events[SENSOR_TOP] == EVENT_RELEASE_SHORT)
 			{
-				currentProgram = 2;
-				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
+				currentProgram = NUM_PROGRAMS;
+				printf("Switching to special program \"%s\"\n", PROGRAMS[currentProgram].name);
 				PROGRAMS[currentProgram].initFunction();
 			}
-			else if(events[SENSOR_ARM_RIGHT] == EVENT_RELEASE_SHORT || events[SENSOR_ARM_RIGHT] == EVENT_RELEASE_LONG)
+			else if(events[SENSOR_TOP] == EVENT_HOLD_LONG)
 			{
-				currentProgram = 3;
-				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
-				PROGRAMS[currentProgram].initFunction();
-			}
-			else if(events[SENSOR_HAT] == EVENT_RELEASE_SHORT)
-			{
-				currentProgram = 4;
-				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
-				PROGRAMS[currentProgram].initFunction();
-			}
-			else if(events[SENSOR_HAT] == EVENT_HOLD_LONG && currentProgram != 5)
-			{
-				currentProgram = 5;
-				printf("Switching to program \"%s\"\n", PROGRAMS[currentProgram].name);
+				currentProgram = NUM_PROGRAMS + 1;
+				printf("Switching to special program \"%s\"\n", PROGRAMS[currentProgram].name);
 				PROGRAMS[currentProgram].initFunction();
 			}
 		}

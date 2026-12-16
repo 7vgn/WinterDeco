@@ -6,6 +6,7 @@
 
 #include<xc.h>
 #include"touch.h"
+#include"pps.h"
 
 /**
  * @brief Touch sensor threshold
@@ -53,8 +54,10 @@ void touchInit(void)
 	TRISAbits.TRISA5 = 0;
 	LATAbits.LATA4 = 0;
 	LATAbits.LATA5 = 0;
+	ppsUnlock();
 	RA4PPS = 0x27; // ADGRDA
 	RA5PPS = 0x28; // ADGRDB
+	ppsLock();
 }
 
 bool isTouched(Sensor sensor)

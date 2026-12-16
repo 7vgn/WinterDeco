@@ -11,15 +11,15 @@
  * @brief The framebuffer for the LEDs
  * @details The buffer has a separate plane for each bit of the color depth. 
  * Each plane stores TRISC and LATC values for each row. 
- * Rows 0..3 are the forward-facing LEDs, i.e. anode at column, cathode at row.
- * Rows 4..7 are same as Rows 0..3 but for the backward-facing LEDs, i.e. anode
+ * Rows 0..4 are the forward-facing LEDs, i.e. anode at column, cathode at row.
+ * Rows 5..9 are same as Rows 0..4 but for the backward-facing LEDs, i.e. anode
  * at row, cathode at column.
  */
 static volatile struct
 {
 	uint8_t tris;
 	uint8_t lat;
-} buffer[COLOUR_DEPTH][8];
+} buffer[COLOUR_DEPTH][10];
 
 /**
  * @brief Multiplexing sequence for LEDs
@@ -58,15 +58,15 @@ void ledInit()
 	// Initialise buffer
 	for(uint8_t plane = 0; plane < COLOUR_DEPTH; plane++)
 	{
-		for(uint8_t row = 0; row < 4; row++)
+		for(uint8_t row = 0; row < 5; row++)
 		{
 			// Forward rows (LED on when row=0, col=1)
-			buffer[plane][row].tris = (uint8_t)(~(1 << row) & 0b111);
+			buffer[plane][row].tris = (uint8_t)(~(1 << (row + 3)) & 0b11111000);
 			buffer[plane][row].lat  = 0;
 			// Backward rows (LED on when row=1, col=0)
-			buffer[plane][row + 4].tris = (uint8_t)(~(1 << row) & 0b111);
-			buffer[plane][row + 4].lat  = 0xff;
-			// LEDs can now be turned on by setting LATC[4..7] high (for
+			buffer[plane][row + 5].tris = (uint8_t)(~(1 << (row + 3)) & 0b11111000);
+			buffer[plane][row + 5].lat  = 0xff;
+			// LEDs can now be turned on by setting LATC[0..2] high (for
 			// forward rows) or low (for backward rows). 
 		}
 	}
@@ -80,6 +80,7 @@ void ledInit()
 void ledOn(void)
 {
 	// Set up timer and enable interrupt
+	PMD1bits.TMR0MD = 0;		// Disengage module disable
 	T0CON0bits.MD16 = 0;		// Operate in 8-bit mode
 	T0CON0bits.OUTPS = 0b0000;	// Postscaler 1:1
 	T0CON1bits.CS = 0b010;		// Clock Source F_OSC/4 = 16Mhz
@@ -94,6 +95,7 @@ void ledOff(void)
 	// Stop timer and disable interrupt
 	PIE3bits.TMR0IE = 0;
 	T0CON0bits.EN = 0;
+	PMD1bits.TMR0MD = 1;
 	
 	// Turn all LEDs off by settings all pins to output, low
 	LATC = 0;
@@ -105,32 +107,23 @@ void ledSet(uint8_t led, uint8_t value)
 	di();
 	uint8_t row, col;
 	value >>= 8 - COLOUR_DEPTH; // Ignore all but the leftmost COLOUR_DEPTH many bits
-	if(led < 12)
-	{
-		// This is a forward LED
-		row = led / 4;
-		col = led % 4;
-	}
-	else
-	{
-		// This is a backward LED
-		row = 4 + (led - 12) / 4;
-		col = led % 4;
-		value = ~value; // For the backward columns, the row bits are inverted, see ledInit()
-	}
+	row = led / 3;
+	col = led % 3;
+	if(led >= 15)
+		value = ~value; // For the backward rows, the column bits are inverted, see ledInit()
 	for(uint8_t plane = 0; plane < COLOUR_DEPTH; plane++)
 	{
 		// Extract plane-th last bit from value
 		uint8_t bit = (value >> plane) & 1u;
-		// Write this into the (col+3)-th last bit of lat
-		buffer[plane][row].lat = (buffer[plane][row].lat & ~(1 << (4 + col))) | (uint8_t)(bit << (4 + col));
+		// Write this into the col-th last bit of lat
+		buffer[plane][row].lat = (buffer[plane][row].lat & ~(1 << col)) | (uint8_t)(bit << col);
 	}
 	ei();
 }
 
 void ledSetAll(uint8_t value)
 {
-	for(uint8_t led = 0; led < 24; led++)
+	for(uint8_t led = 0; led < 30; led++)
 		ledSet(led, value);
 }
 
@@ -141,7 +134,7 @@ void __interrupt(irq(IRQ_TMR0), high_priority) timer0Isr(void)
 {
 	// Increment currentRow and - if necessary - currentSeqPos
 	currentRow++;
-	if(currentRow == 8)
+	if(currentRow == 10)
 	{
 		currentRow = 0;
 		currentSeqPos++;

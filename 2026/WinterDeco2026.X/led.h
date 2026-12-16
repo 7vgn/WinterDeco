@@ -20,59 +20,66 @@
  *                /°\
  *               /   \
  *              /     \
- *             /  B10  \
+ *             /  TOP  \
  *      -------         -------
- *      |F12                F9|
+ *      |TLO               TRO|
  *      |                     |
- *      |   B12          B9   |
- *     /           6           \
+ *      |   TLI         TRI   |
+ *     /          C13          \
  *    /                         \
- *   /          3     7          \
+ *   /         C12   C23         \
  *  /                             \
- * ⧼ B13     0     4     8      F10 ⧽
+ * ⧼ LEFT   C11   C22   C33   RIGHT ⧽
  *  \                             /
- *   \          1     5          /
+ *   \         C21   C32         /
  *    \                         /
- *     \           2           /
- *      |   B14         B14   |
+ *     \          C31          /
+ *      |   BLI         BRI   |
  *      |                     |
- *      |F14               F14|
+ *      |BLO               BRO|
  *      -------         -------
  *             \       /
- *              \ F13 /
+ *              \ BOT /
  *               \   /
  *                \ /
  *                 v
- * Forward LEDs (anode at column, cathode at row) are labelled Fn and backward
- * LEDs (anode at row, cathode at column) Bn, where  where n=3*(row-1)+column-1.
+ * Electrically, the LEDs are organised in rows (1..5) and columns (1..3) and
+ * are either pointing forward (anode at column, cathode at row) or backward
+ * (anode at row, cathode at column). Their number is obtained via the following
+ * formula: 3*(row-1) + (column-1) + (backward?15:0)
  * For the bi-color LEDs in the center, the forward one is green, the backward
- * one is red. 
- * 
+ * one is red.
  */
-#define LED_HAT_LEFT 11
-#define LED_HAT_RIGHT 23
-#define LED_EYE_LEFT 0
-#define LED_EYE_RIGHT 3
-#define LED_NOSE 12
-#define LED_UPPER_LIP_LEFT 4
-#define LED_UPPER_LIP_RIGHT 19
-#define LED_MOUTH_LEFT 8
-#define LED_MOUTH_RIGHT 15
-#define LED_LOWER_LIP_LEFT 16
-#define LED_LOWER_LIP_RIGHT 7
-#define LED_SHOULDER_LEFT 5
-#define LED_SHOULDER_RIGHT 17
-#define LED_BUTTON_1 20
-#define LED_BUTTON_2 9
-#define LED_BUTTON_3 21
-#define LED_BUTTON_4 14
-#define LED_BUTTON_5 2
-#define LED_HAND_LEFT 1
-#define LED_HAND_RIGHT 13
-#define LED_KNEE_LEFT 18
-#define LED_KNEE_RIGHT 10
-#define LED_FOOT_LEFT 6
-#define LED_FOOT_RIGHT 22
+#define LED_CENTER_11_GREEN 0
+#define LED_CENTER_11_RED 15
+#define LED_CENTER_12_GREEN 3
+#define LED_CENTER_12_RED 18
+#define LED_CENTER_13_GREEN 6
+#define LED_CENTER_13_RED 21
+#define LED_CENTER_21_GREEN 1
+#define LED_CENTER_21_RED 16
+#define LED_CENTER_22_GREEN 4
+#define LED_CENTER_22_RED 19
+#define LED_CENTER_23_GREEN 7
+#define LED_CENTER_23_RED 22
+#define LED_CENTER_31_GREEN 2
+#define LED_CENTER_31_RED 17
+#define LED_CENTER_32_GREEN 5
+#define LED_CENTER_32_RED 20
+#define LED_CENTER_33_GREEN 8
+#define LED_CENTER_33_RED 23
+#define LED_TOP 25
+#define LED_LEFT 28
+#define LED_RIGHT 10
+#define LED_BOT 13
+#define LED_TOP_LEFT_OUTER 12
+#define LED_TOP_LEFT_INNER 27
+#define LED_TOP_RIGHT_OUTER 9
+#define LED_TOP_RIGHT_INNER 24
+#define LED_BOT_LEFT_OUTER 14
+#define LED_BOT_LEFT_INNER 29
+#define LED_BOT_RIGHT_OUTER 11
+#define LED_BOT_RIGHT_INNER 26
 
 /**
  * @brief Colour depth in bits
@@ -92,7 +99,7 @@ void ledInit(void);
 /**
  * @brief Start the driver
  * @details This starts the timer and actually lights up the LEDs set by
- * ledSet(). 
+ * ledSet(). Interrupts must be enabled globally. 
  */
 void ledOn(void);
 
@@ -100,7 +107,7 @@ void ledOn(void);
  * @brief Stop the driver
  * @details This stops the timer and turns off all LEDs (anything set by
  * ledSet() is remembered for when ledOn() is called) to save as much power as
- * possible. Interrupts must be enabled globally separately. 
+ * possible. 
  */
 void ledOff(void);
 

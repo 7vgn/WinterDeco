@@ -1,6 +1,6 @@
 /**
  * @file touch.h
- * @date 2026-11-03
+ * @date 2026-12-03
  * @brief Driver for CVD-based touch sensors using the ADC
  * Uses Pins RA4 (left arm), RA5 (left foot), RB6 (hat), RB5 (right arm),
  * RB4 (right foot) for the sensors, RC7 for Guard A, and RB7 for Guard B. 
